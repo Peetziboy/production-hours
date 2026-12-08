@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Production Hours</title>
+  <meta name="claude:search" content="iPad-Web-App zur Einsatzplanung: Tätigkeiten mit Beginn und Ende je Tag eintragen, die App stuft sie als Arbeitszeit, Reisezeit, Ruhepause oder Ruhezeit ein und zeigt per Ampel, ob ein Hotel nötig ist. Prüfung nach Arbeitszeitgesetz, Regeln in den Einstellungen anpassbar, PDF-Export. Apple-Stil in Orange, Schwarz und Creme.">
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Production Hours">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Menü: Seitenleiste (quer) bzw. Tab-Leiste (hoch), per CSS umgeschaltet -->
+    <nav class="nav" aria-label="Hauptmenü">
+      <h1 class="nav-title">Production Hours</h1>
+      <ul class="nav-list" id="nav"></ul>
+    </nav>
+
+    <main class="content">
+      <header class="bar">
+        <button class="back" id="back" hidden>‹ Zurück</button>
+        <span class="bar-title" id="barTitle"></span>
+        <div class="bar-actions" id="barActions"></div>
+      </header>
+      <div class="scroll" id="scroll">
+        <h2 class="large-title" id="largeTitle"></h2>
+        <div id="view"></div>
+      </div>
+    </main>
+  </div>
+  <!-- Nur für PDF/Druck sichtbar -->
+  <div id="print"></div>
+  <dialog id="ask" class="ask"><form method="dialog"><p></p>
+    <div class="ask-btns"><button class="btn plain" value="cancel">Abbrechen</button><button class="btn danger" value="ok">Löschen</button></div>
+  </form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
